@@ -1,10 +1,22 @@
-# Personal Library (FCC Quality Assurance Project)
+# 🚀 Personal Library
+
+**FCC Quality Assurance Project**
 
 Biblioteca personal con comentarios por libro, expuesta como API REST. Corresponde al proyecto "Personal Library" del certificado Quality Assurance de freeCodeCamp.
 
 Personal book library with per-book comments, exposed as a REST API. It implements the "Personal Library" project of the freeCodeCamp Quality Assurance certificate.
 
-## Características / Features
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Mocha](https://img.shields.io/badge/Mocha-8D6748?style=for-the-badge&logo=mocha&logoColor=white)
+![Chai](https://img.shields.io/badge/Chai-A30701?style=for-the-badge&logo=chai&logoColor=white)
+![freeCodeCamp](https://img.shields.io/badge/freeCodeCamp-0A0A23?style=for-the-badge&logo=freecodecamp&logoColor=white)
+![tests](https://img.shields.io/badge/tests-11%2F11-brightgreen?style=for-the-badge)
+
+---
+
+## 📋 Características / Features
 
 - Carga, listado y borrado de libros.
 - Comentarios por libro con id, título y lista de comentarios.
@@ -16,7 +28,9 @@ Personal book library with per-book comments, exposed as a REST API. It implemen
 - Full collection delete in a single call.
 - In-memory storage (`Map`) — no database.
 
-## Inicio rápido / Quick Start
+---
+
+## ⚡ Inicio rápido / Quick Start
 
 ```bash
 npm install
@@ -28,22 +42,26 @@ Luego abre `http://localhost:3000`.
 
 Then open `http://localhost:3000`.
 
-> El `sample.env` ya incluye `PORT=3000`. Para correr los tests, activa `NODE_ENV=test` en `.env`.
+> 💡 El `sample.env` ya incluye `PORT=3000`. Para correr los tests, activa `NODE_ENV=test` en `.env`.
 >
-> `sample.env` already includes `PORT=3000`. To run the tests, enable `NODE_ENV=test` in `.env`.
+> 💡 `sample.env` already includes `PORT=3000`. To run the tests, enable `NODE_ENV=test` in `.env`.
 
-## Configuración / Configuration
+---
 
-| Variable | Uso / Usage |
+## 🛠️ Configuración / Configuration
+
+| 🔧 Variable | 📝 Uso / Usage |
 |----------|-------------|
 | `PORT` | Puerto del servidor (por defecto `3000`) / Server port (default `3000`). |
 | `NODE_ENV=test` | Activa el runner de tests y el endpoint `/_api/get-tests`, que freeCodeCamp usa para leer los resultados / Enables the test runner and the `/_api/get-tests` endpoint used by freeCodeCamp to read results. |
 
-## API
+---
+
+## 🔌 API
 
 Los errores **no** se devuelven como JSON: son strings planos enviados con `res.send`. / Errors are **not** returned as JSON: they are plain strings sent with `res.send`.
 
-### `POST /api/books`
+### 📥 POST /api/books
 
 Crea un libro. / Creates a book.
 
@@ -59,7 +77,7 @@ Response / Respuesta:
 {"_id":"3f44a2e9-...-...-...-a3c7bf9d1e2b","title":"Cien años de soledad"}
 ```
 
-### `GET /api/books`
+### 📤 GET /api/books
 
 Lista todos los libros con su cantidad de comentarios. / Lists all books with their comment count.
 
@@ -67,7 +85,7 @@ Lista todos los libros con su cantidad de comentarios. / Lists all books with th
 [{"_id":"3f44a2e9-...-...-...-a3c7bf9d1e2b","title":"Cien años de soledad","commentcount":2}]
 ```
 
-### `GET /api/books/:id`
+### 📤 GET /api/books/:id
 
 Obtiene un libro con todos sus comentarios. / Gets a book with all its comments.
 
@@ -75,7 +93,7 @@ Obtiene un libro con todos sus comentarios. / Gets a book with all its comments.
 {"_id":"3f44a2e9-...-...-...-a3c7bf9d1e2b","title":"Cien años de soledad","comments":["Great book","Masterpiece"]}
 ```
 
-### `POST /api/books/:id`
+### 📥 POST /api/books/:id
 
 Agrega un comentario al libro. / Adds a comment to the book.
 
@@ -91,7 +109,7 @@ Response / Respuesta:
 {"_id":"3f44a2e9-...-...-...-a3c7bf9d1e2b","title":"Cien años de soledad","comments":["Great book","Masterpiece"]}
 ```
 
-### `DELETE /api/books/:id`
+### 🗑️ DELETE /api/books/:id
 
 Borra un libro. / Deletes a book.
 
@@ -101,7 +119,7 @@ Response / Respuesta:
 delete successful
 ```
 
-### `DELETE /api/books`
+### 🗑️ DELETE /api/books
 
 Borra todos los libros. / Deletes all books.
 
@@ -111,7 +129,7 @@ Response / Respuesta:
 complete delete successful
 ```
 
-### Errores / Errors
+### ❌ Errores / Errors
 
 | Caso / Case | Respuesta / Response |
 |-------------|----------------------|
@@ -119,7 +137,9 @@ complete delete successful
 | `GET`/`POST`/`DELETE` de `:id` inexistente / non-existent | `no book exists` |
 | `POST /api/books/:id` sin `comment` | `missing required field comment` |
 
-## Tests / Pruebas
+---
+
+## ✅ Tests / Pruebas
 
 ```bash
 npm test
@@ -131,13 +151,15 @@ Resultado: **11 functional tests passing**.
 
 Result: **11 functional tests passing**.
 
-> freeCodeCamp lee los resultados vía `/_api/get-tests` cuando el servidor corre con `NODE_ENV=test`.
+> 💡 freeCodeCamp lee los resultados vía `/_api/get-tests` cuando el servidor corre con `NODE_ENV=test`.
 >
-> freeCodeCamp reads the results via `/_api/get-tests` when the server runs with `NODE_ENV=test`.
+> 💡 freeCodeCamp reads the results via `/_api/get-tests` when the server runs with `NODE_ENV=test`.
 
-## Estructura de archivos / File structure
+---
 
-| Archivo / File | Descripción |
+## 📁 Estructura / File structure
+
+| 📄 Archivo / File | 📝 Descripción |
 |----------------|-------------|
 | `server.js` | Arranque del servidor Express / Express server bootstrap. |
 | `routes/api.js` | Rutas de `/api/books` y `/api/books/:id` con almacenamiento en memoria / `/api/books` and `/api/books/:id` routes with in-memory storage. |
@@ -145,13 +167,17 @@ Result: **11 functional tests passing**.
 | `views/index.html` | Vista de prueba en el navegador / Demo view in the browser. |
 | `public/client.js` | Lógica frontend de la vista de ejemplo / Frontend logic of the demo view. |
 
-## Notas técnicas / Technical notes
+---
+
+## 💡 Notas técnicas / Technical notes
 
 **ES:** El challenge original menciona MongoDB, pero el boilerplate moderno de fCC no lo incluye y fCC no exige persistencia: los libros viven en un `Map` en memoria, igual que los demás QA projects modernos. Los mensajes de error se envían con `res.send()` (texto plano), no `res.json()`, tal como espera el test suite de fCC. Los `_id` se generan con `crypto.randomUUID()` y `commentcount` se deriva de la longitud del array `comments`.
 
 **EN:** The original challenge mentions MongoDB, but the modern fCC boilerplate does not include it and fCC does not require persistence: books live in an in-memory `Map`, like the other modern QA projects. Error messages are sent with `res.send()` (plain text), not `res.json()`, as expected by the fCC test suite. `_id` values are generated with `crypto.randomUUID()` and `commentcount` is derived from the length of the `comments` array.
 
-## Enlaces / Links
+---
 
-- Challenge en freeCodeCamp: https://www.freecodecamp.org/learn/quality-assurance/quality-assurance-projects/personal-library
-- Repositorio GitHub: https://github.com/AMluisXVI/fcc-project-personal-library
+## 🔗 Enlaces / Links
+
+[![Challenge](https://img.shields.io/badge/Challenge-freeCodeCamp-0A0A23?style=for-the-badge&logo=freecodecamp&logoColor=white)](https://www.freecodecamp.org/learn/quality-assurance/quality-assurance-projects/personal-library)
+[![Repo](https://img.shields.io/badge/Repo-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AMluisXVI/fcc-project-personal-library)
