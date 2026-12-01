@@ -1,4 +1,8 @@
-# 🚀 Personal Library
+<div align="center">
+
+<img src=".github/readme/header.svg" width="100%" alt="🚀 Personal Library"/>
+
+</div>
 
 **FCC Quality Assurance Project**
 
@@ -6,18 +10,18 @@ Biblioteca personal con comentarios por libro, expuesta como API REST. Correspon
 
 Personal book library with per-book comments, exposed as a REST API. It implements the "Personal Library" project of the freeCodeCamp Quality Assurance certificate.
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Mocha](https://img.shields.io/badge/Mocha-8D6748?style=for-the-badge&logo=mocha&logoColor=white)
-![Chai](https://img.shields.io/badge/Chai-A30701?style=for-the-badge&logo=chai&logoColor=white)
-![freeCodeCamp](https://img.shields.io/badge/freeCodeCamp-0A0A23?style=for-the-badge&logo=freecodecamp&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-000000?style=flat-square&logo=nodedotjs&logoColor=e6edf3)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=e6edf3)
+![JavaScript](https://img.shields.io/badge/JavaScript-000000?style=flat-square&logo=javascript&logoColor=e6edf3)
+![Mocha](https://img.shields.io/badge/Mocha-000000?style=flat-square&logo=mocha&logoColor=e6edf3)
+![Chai](https://img.shields.io/badge/Chai-000000?style=flat-square&logo=chai&logoColor=e6edf3)
+![freeCodeCamp](https://img.shields.io/badge/freeCodeCamp-000000?style=flat-square&logo=freecodecamp&logoColor=e6edf3)
 [![Tests](https://github.com/AMluisXVI/fcc-project-personal-library/actions/workflows/tests.yml/badge.svg)](https://github.com/AMluisXVI/fcc-project-personal-library/actions/workflows/tests.yml)
-![tests](https://img.shields.io/badge/tests-11%2F11-brightgreen?style=for-the-badge)
+![tests](https://img.shields.io/badge/tests-11%2F11-39d353?style=flat-square&labelColor=000000)
 
----
+<a id="-características--features"></a>
+<img src=".github/readme/s01.svg" width="100%" alt="Características / Features"/>
 
-## 📋 Características / Features
 
 - Carga, listado y borrado de libros.
 - Comentarios por libro con id, título y lista de comentarios.
@@ -29,9 +33,9 @@ Personal book library with per-book comments, exposed as a REST API. It implemen
 - Full collection delete in a single call.
 - In-memory storage (`Map`) — no database.
 
----
+<a id="-inicio-rápido--quick-start"></a>
+<img src=".github/readme/s02.svg" width="100%" alt="Inicio rápido / Quick Start"/>
 
-## ⚡ Inicio rápido / Quick Start
 
 ```bash
 npm install
@@ -47,18 +51,18 @@ Then open `http://localhost:3000`.
 >
 > 💡 `sample.env` already includes `PORT=3000`. To run the tests, enable `NODE_ENV=test` in `.env`.
 
----
+<a id="-configuración--configuration"></a>
+<img src=".github/readme/s03.svg" width="100%" alt="Configuración / Configuration"/>
 
-## 🛠️ Configuración / Configuration
 
 | 🔧 Variable | 📝 Uso / Usage |
 |----------|-------------|
 | `PORT` | Puerto del servidor (por defecto `3000`) / Server port (default `3000`). |
 | `NODE_ENV=test` | Activa el runner de tests y el endpoint `/_api/get-tests`, que freeCodeCamp usa para leer los resultados / Enables the test runner and the `/_api/get-tests` endpoint used by freeCodeCamp to read results. |
 
----
+<a id="-api"></a>
+<img src=".github/readme/s04.svg" width="100%" alt="API"/>
 
-## 🔌 API
 
 Los errores **no** se devuelven como JSON: son strings planos enviados con `res.send`. / Errors are **not** returned as JSON: they are plain strings sent with `res.send`.
 
@@ -138,9 +142,9 @@ complete delete successful
 | `GET`/`POST`/`DELETE` de `:id` inexistente / non-existent | `no book exists` |
 | `POST /api/books/:id` sin `comment` | `missing required field comment` |
 
----
+<a id="-tests--pruebas"></a>
+<img src=".github/readme/s05.svg" width="100%" alt="Tests / Pruebas"/>
 
-## ✅ Tests / Pruebas
 
 ```bash
 npm test
@@ -162,7 +166,9 @@ En cada push y pull request, GitHub Actions ejecuta `npm test` (`.github/workflo
 
 On every push and pull request, GitHub Actions runs `npm test` (`.github/workflows/tests.yml`).
 
-## 📁 Estructura / File structure
+<a id="-estructura--file-structure"></a>
+<img src=".github/readme/s06.svg" width="100%" alt="Estructura / File structure"/>
+
 
 | 📄 Archivo / File | 📝 Descripción |
 |----------------|-------------|
@@ -172,17 +178,30 @@ On every push and pull request, GitHub Actions runs `npm test` (`.github/workflo
 | `views/index.html` | Vista de prueba en el navegador / Demo view in the browser. |
 | `public/client.js` | Lógica frontend de la vista de ejemplo / Frontend logic of the demo view. |
 
----
+<a id="-notas-técnicas--technical-notes"></a>
+<img src=".github/readme/s07.svg" width="100%" alt="Notas técnicas / Technical notes"/>
 
-## 💡 Notas técnicas / Technical notes
 
 **ES:** El challenge original menciona MongoDB, pero el boilerplate moderno de fCC no lo incluye y fCC no exige persistencia: los libros viven en un `Map` en memoria, igual que los demás QA projects modernos. Los mensajes de error se envían con `res.send()` (texto plano), no `res.json()`, tal como espera el test suite de fCC. Los `_id` se generan con `crypto.randomUUID()` y `commentcount` se deriva de la longitud del array `comments`.
 
 **EN:** The original challenge mentions MongoDB, but the modern fCC boilerplate does not include it and fCC does not require persistence: books live in an in-memory `Map`, like the other modern QA projects. Error messages are sent with `res.send()` (plain text), not `res.json()`, as expected by the fCC test suite. `_id` values are generated with `crypto.randomUUID()` and `commentcount` is derived from the length of the `comments` array.
 
----
+<a id="-enlaces--links"></a>
+<img src=".github/readme/s08.svg" width="100%" alt="Enlaces / Links"/>
 
-## 🔗 Enlaces / Links
 
-[![Challenge](https://img.shields.io/badge/Challenge-freeCodeCamp-0A0A23?style=for-the-badge&logo=freecodecamp&logoColor=white)](https://www.freecodecamp.org/learn/quality-assurance/quality-assurance-projects/personal-library)
-[![Repo](https://img.shields.io/badge/Repo-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AMluisXVI/fcc-project-personal-library)
+[![Challenge](https://img.shields.io/badge/Challenge-freeCodeCamp-e6edf3?style=flat-square&logo=freecodecamp&logoColor=e6edf3&labelColor=000000)](https://www.freecodecamp.org/learn/quality-assurance/quality-assurance-projects/personal-library)
+[![Repo](https://img.shields.io/badge/Repo-GitHub-e6edf3?style=flat-square&logo=github&logoColor=e6edf3&labelColor=000000)](https://github.com/AMluisXVI/fcc-project-personal-library)
+
+<br>
+
+<div align="center">
+
+<a href="https://github.com/AMluisXVI"><img src="https://img.shields.io/badge/MORE_PROJECTS-000000?style=flat-square&logo=github&logoColor=e6edf3"/></a>
+<a href="https://amluisxvi.github.io"><img src="https://img.shields.io/badge/PORTFOLIO-000000?style=flat-square&logo=googlechrome&logoColor=e6edf3"/></a>
+<a href="https://www.linkedin.com/in/amluis16/"><img src="https://img.shields.io/badge/LINKEDIN-000000?style=flat-square&logo=linkedin&logoColor=e6edf3"/></a>
+
+<br><br>
+<img src=".github/readme/footer.svg" width="100%"/>
+
+</div>
