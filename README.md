@@ -12,6 +12,7 @@ Personal book library with per-book comments, exposed as a REST API. It implemen
 ![Mocha](https://img.shields.io/badge/Mocha-8D6748?style=for-the-badge&logo=mocha&logoColor=white)
 ![Chai](https://img.shields.io/badge/Chai-A30701?style=for-the-badge&logo=chai&logoColor=white)
 ![freeCodeCamp](https://img.shields.io/badge/freeCodeCamp-0A0A23?style=for-the-badge&logo=freecodecamp&logoColor=white)
+[![Tests](https://github.com/AMluisXVI/fcc-project-personal-library/actions/workflows/tests.yml/badge.svg)](https://github.com/AMluisXVI/fcc-project-personal-library/actions/workflows/tests.yml)
 ![tests](https://img.shields.io/badge/tests-11%2F11-brightgreen?style=for-the-badge)
 
 ---
@@ -156,6 +157,10 @@ Result: **11 functional tests passing**.
 > 💡 freeCodeCamp reads the results via `/_api/get-tests` when the server runs with `NODE_ENV=test`.
 
 ---
+
+En cada push y pull request, GitHub Actions ejecuta `npm test` (`.github/workflows/tests.yml`).
+
+On every push and pull request, GitHub Actions runs `npm test` (`.github/workflows/tests.yml`).
 
 ## 📁 Estructura / File structure
 
